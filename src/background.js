@@ -25,6 +25,7 @@ function buildRules(email) {
       {
          id: 1, priority: 1,
          action: { type: "redirect", redirect: { transform: { queryTransform: {
+            removeParams: ["login_hint"],
             addOrReplaceParams: [{ key: "login_hint", value: email }] } } } },
          condition: { regexFilter: HOST + ".*/authorize", resourceTypes: TYPES }
       },
@@ -36,6 +37,7 @@ function buildRules(email) {
       {
          id: 3, priority: 1,
          action: { type: "redirect", redirect: { transform: { queryTransform: {
+            removeParams: ["whr"],
             addOrReplaceParams: [{ key: "whr", value: domain }] } } } },
          condition: { regexFilter: HOST + ".*/(saml2|wsfed)", resourceTypes: TYPES }
       },
